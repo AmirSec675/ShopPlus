@@ -1,104 +1,95 @@
-# 🛒 ShopPlus
+ShopPlus
 
-A Django-based E-commerce Platform
+A Django-Based E-Commerce Platform
 
-ShopPlus is a personal full-stack web development project built with Python and Django. It is designed as a general online marketplace where users can browse products, manage shopping carts, save favorites, and place orders.
+ShopPlus is a web-based e-commerce project built with Python and Django. It provides essential online shopping features, including product browsing, user accounts, shopping carts, favorites, address management, and order tracking.
 
-## ✨ Features
+Features
 
-- User registration and login using mobile numbers
-- Product browsing and category filtering
-- Product search
-- Shopping cart management
-- Favorites system
-- Address management
-- Checkout and order placement
-- Order tracking codes
-- Inventory and stock management
-- Django admin panel for managing products and orders
-- Responsive RTL interface with Persian language support
+- User Authentication: User registration and login using phone numbers.
+- Product Catalog: Browse products and product categories.
+- Shopping Cart: Add products, update quantities, and manage cart items.
+- Favorites: Save and manage favorite products.
+- Address Management: Add and manage multiple delivery addresses.
+- Checkout: Place orders using saved delivery addresses.
+- Order Management: Create orders and track them using unique tracking codes.
+- Inventory Management: Manage product stock and prevent orders exceeding available inventory.
+- Admin Panel: Manage products and store data through Django Admin.
+- Responsive Interface: RTL-oriented Persian interface designed for a better shopping experience.
 
-## 🛠️ Technologies
+Technologies Used
 
 - Python
 - Django
 - SQLite
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
-- Bootstrap: Not used
 
-## 📁 Project Structure
+Project Structure
 
-```text
 ShopPlus/
 ├── shopplus/
-│ ├── shopplus/
-│ ├── store/
-│ ├── manage.py
-│ ├── requirements.txt
-│ ├── README.md
-│ └── .gitignore
-```
+│ ├── settings.py
+│ ├── urls.py
+│ └── wsgi.py
+├── store/
+│ ├── migrations/
+│ ├── templates/
+│ ├── models.py
+│ ├── views.py
+│ ├── urls.py
+│ └── admin.py
+├── manage.py
+├── requirements.txt
+└── README.md
 
-## ⚙️ Installation
+Installation and Setup
 
 1. Clone the repository:
 
-```bash
-git clone YOUR_REPOSITORY_URL
-```
+git clone https://github.com/AmirSec6725/ShopPlus.git
+cd ShopPlus
 
-2. Enter the project directory:
+2. Create and activate a virtual environment:
 
-```bash
-cd shopplus
-```
-
-3. Create a virtual environment:
-
-```bash
 python -m venv venv
-```
 
-4. Activate it on Windows:
+Windows:
 
-```cmd
 venv\Scripts\activate
-```
 
-5. Install dependencies:
+3. Install dependencies:
 
-```bash
 pip install -r requirements.txt
-```
 
-6. Create a `.env` file and configure:
+4. Create a ".env" file in the project root and configure the required environment variables:
 
-```env
 DJANGO_SECRET_KEY=your-secret-key
 DJANGO_DEBUG=True
 DJANGO_ALLOWED_HOSTS=
 DJANGO_CSRF_TRUSTED_ORIGINS=
-```
 
-7. Apply migrations:
+Generate a secret key using Django's utility. Never publish your actual secret key.
 
-```bash
+5. Apply database migrations:
+
 python manage.py migrate
-```
 
-8. Run the development server:
+6. Start the development server:
 
-```bash
 python manage.py runserver
-```
 
-## 👨‍💻 Project Status
+Open the local development address:
 
-This project is under development and is being prepared as a personal portfolio project.
+"http://127.0.0.1:8000/"
 
-## 📌 Author
+Project Status
 
-Developed as a personal project using Python and Django.
+ShopPlus is an ongoing portfolio project. Its features and codebase may evolve as development continues.
 
+Author
+
+AmirSec6725
+
+GitHub: https://github.com/AmirSec6725
