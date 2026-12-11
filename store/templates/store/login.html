@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | ShopPlus</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0c1020;
+            font-family: Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            background: #151b2d;
+            border: 1px solid #29334c;
+            border-radius: 20px;
+            padding: 35px 28px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #20c9c5, #8065ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            margin: 15px 0 28px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: #cbd2e5;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #35405c;
+            border-radius: 11px;
+            background: #0c1020;
+            color: white;
+            font-family: Tahoma;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #20c9c5;
+            box-shadow: 0 0 0 3px rgba(32, 201, 197, .12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(90deg, #20c9c5, #6558f5);
+            color: white;
+            font-family: Tahoma;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .2s;
+        }
+
+        button:hover {
+            opacity: .9;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            background: rgba(255, 75, 75, .12);
+            border: 1px solid rgba(255, 75, 75, .35);
+            color: #ff8585;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9da8c2;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #20c9c5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #9da8c2;
+            font-size: 12px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">ShopPlus</div>
+
+    <h2>ورود به حساب کاربری</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+        <div class="form-group">
+            <label for="phone">شماره موبایل</label>
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                placeholder="شماره موبایل خود را وارد کنید"
+                value="{{ request.POST.phone|default:'' }}"
+                required
+                autocomplete="tel"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">رمز عبور</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="رمز عبور خود را وارد کنید"
+                required
+                autocomplete="current-password"
+            >
+        </div>
+
+        <button type="submit">ورود به حساب</button>
+    </form>
+
+    <div class="footer">
+        حساب کاربری ندارید؟
+        <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+            ثبت‌نام کنید
+        </a>
+    </div>
+
+    <a href="{% url 'store' %}" class="back-link">
+        بازگشت به فروشگاه
+    </a>
+
+</div>
+
+</body>
+</html>

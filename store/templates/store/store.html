@@ -1,0 +1,878 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPlus | فروشگاه آنلاین</title>
+
+    <style>
+        :root {
+            --bg: #0c1020;
+            --surface: #151b2d;
+            --surface2: #1d263b;
+            --primary: #6558f5;
+            --secondary: #20c9c5;
+            --text: #f4f6ff;
+            --muted: #9ba6bd;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+            margin: 0;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input { font-family: inherit; }
+
+        [hidden] { display: none !important; }
+
+        .cart-notice {
+            width: 90%;
+            max-width: 1000px;
+            margin: 15px auto;
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: rgba(32, 201, 197, 0.12);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .cart-notice.error {
+            background: rgba(255, 70, 107, 0.12);
+            border-color: #ff466b;
+            color: #ff829b;
+        }
+
+        .stock-info {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stock-warning {
+            color: #ff9b72;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .out-of-stock {
+            background: #3a4050 !important;
+            color: #ff8585 !important;
+            cursor: not-allowed !important;
+        }
+
+        .header {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 27px; font-weight: bold; }
+        .logo span { color: var(--secondary); }
+
+        .header-links {
+            display: flex;
+            gap: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .header-links a:hover { color: var(--secondary); }
+
+        .search-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 10px auto 25px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 6px 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        .search-box input::placeholder { color: var(--muted); }
+        .search-icon { font-size: 22px; color: var(--secondary); }
+
+        .hero {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            min-height: 260px;
+            border-radius: 25px;
+            padding: 45px;
+            background:
+                radial-gradient(circle at 80% 20%, #4940b8, transparent 40%),
+                linear-gradient(120deg, #171d36, #252b55);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-content { max-width: 600px; }
+
+        .hero-label {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #c1c8da;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: #07151b;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .hero-symbol { font-size: 130px; opacity: 0.18; }
+
+        .section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-title h2 { font-size: 22px; }
+
+        .section-title span {
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            height: 220px;
+            background: #20283c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .no-image { font-size: 65px; opacity: 0.5; }
+
+        .favorite-form {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: auto;
+            z-index: 10;
+            margin: 0;
+        }
+
+        .favorite-btn {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            background: rgba(12,16,32,0.9);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 29px;
+            font-weight: normal;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            line-height: 1;
+            padding: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.12);
+            background: #302747;
+        }
+
+        .favorite-btn.saved {
+            color: #ff466b;
+            border-color: #ff466b;
+            background: rgba(255,70,107,0.15);
+            box-shadow: 0 0 14px rgba(255,70,107,0.3);
+        }
+
+        .favorite-btn:disabled { opacity: 0.6; cursor: wait; }
+
+        .product-info { padding: 17px; }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            line-height: 1.9;
+            min-height: 55px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .add-cart-btn:hover { background: #5144df; }
+        .add-cart-btn:disabled { opacity: 0.65; cursor: wait; }
+
+        .empty-products {
+            grid-column: 1 / -1;
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 50px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: rgba(17, 22, 36, 0.97);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 5px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            min-width: 60px;
+            transition: color 0.2s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .nav-item.active { color: var(--secondary); }
+
+        .nav-item .nav-icon {
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item .nav-icon svg {
+            width: 23px;
+            height: 23px;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-account { position: relative; }
+        .nav-account summary { list-style: none; }
+        .nav-account summary::-webkit-details-marker { display: none; }
+
+        .account-menu {
+            position: absolute;
+            bottom: calc(100% + 13px);
+            right: 50%;
+            transform: translateX(50%);
+            width: 175px;
+            padding: 9px;
+            border-radius: 13px;
+            background: #1d263b;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .account-menu a {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .account-menu a:hover { background: var(--primary); }
+
+        @media(max-width: 1000px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media(max-width: 700px) {
+            .header { padding: 18px 5%; }
+            .header-links { display: none; }
+            .logo { font-size: 23px; }
+
+            .hero {
+                min-height: 220px;
+                padding: 25px;
+            }
+
+            .hero h1 { font-size: 25px; }
+            .hero-symbol { font-size: 80px; }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-image { height: 170px; }
+            .product-info { padding: 12px; }
+            .product-name { font-size: 13px; }
+            .product-price { font-size: 14px; }
+            .section-title h2 { font-size: 18px; }
+        }
+
+        @media(max-width: 400px) {
+            .product-image { height: 145px; }
+            .hero-symbol { display: none; }
+            .nav-item { min-width: 53px; font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="{% url 'home' %}" class="logo">
+        SHOP<span>PLUS</span>
+    </a>
+
+    <div class="header-links">
+        <a href="{% url 'home' %}">خانه</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="{% url 'cart' %}">سبد خرید</a>
+        <a href="{% url 'favorites' %}">علاقه‌مندی‌ها</a>
+    </div>
+</header>
+
+<div class="search-container">
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="جستجوی محصول، برند یا کالا..."
+        >
+    </div>
+</div>
+
+{% if cart_notice %}
+    <div class="cart-notice">
+        {{ cart_notice }}
+    </div>
+{% endif %}
+
+<div id="ajaxNotice" class="cart-notice" hidden></div>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-label">فروشگاه اینترنتی SHOPPLUS</div>
+
+        <h1>
+            خرید آسان،
+            <br>
+            دنیایی از انتخاب
+        </h1>
+
+        <p>
+            محصولات مورد علاقه‌ات را پیدا کن،
+            مقایسه کن و به سبد خریدت اضافه کن.
+        </p>
+
+        <a href="#products" class="hero-btn">مشاهده محصولات</a>
+    </div>
+
+    <div class="hero-symbol">🛍️</div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-title">
+        <h2>دسته‌بندی محصولات</h2>
+        <span>محصول مورد نظرت را پیدا کن</span>
+    </div>
+
+    <div class="categories" id="categoryButtons">
+        <button class="category-btn active" data-category="all">
+            همه محصولات
+        </button>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="section-title">
+        <h2>محصولات فروشگاه</h2>
+        <span id="productCount"></span>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+        {% for product in products %}
+            <div
+                class="product-card"
+                data-name="{{ product.name|lower }}"
+                data-category="{{ product.category.name|default:'بدون دسته‌بندی' }}"
+            >
+
+                <div class="product-image">
+                    {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="no-image">🛍️</div>
+                    {% endif %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'add_favorite' product.id %}"
+                        class="favorite-form"
+                    >
+                        {% csrf_token %}
+
+                        {% if product.id|stringformat:"s" in favorite_ids %}
+                            <button
+                                type="submit"
+                                class="favorite-btn saved"
+                                title="حذف از علاقه‌مندی‌ها"
+                                aria-label="حذف از علاقه‌مندی‌ها"
+                            >♥</button>
+                        {% else %}
+                            <button
+                                type="submit"
+                                class="favorite-btn"
+                                title="افزودن به علاقه‌مندی‌ها"
+                                aria-label="افزودن به علاقه‌مندی‌ها"
+                            >♡</button>
+                        {% endif %}
+                    </form>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">
+                        {{ product.category.name|default:"بدون دسته‌بندی" }}
+                    </div>
+
+                    <div class="product-name">{{ product.name }}</div>
+
+                    <div class="product-price">
+                        {{ product.price|floatformat:0|intcomma }} تومان
+                    </div>
+
+                    {% if product.is_available and product.stock > 0 %}
+
+                        {% if product.stock < 5 %}
+                            <div class="stock-warning">
+                                فقط {{ product.stock|intcomma }} عدد باقی مانده!
+                            </div>
+                        {% endif %}
+
+                        <form
+                            method="POST"
+                            action="{% url 'add_to_cart' product.id %}"
+                            class="add-cart-form"
+                        >
+                            {% csrf_token %}
+                            <button class="add-cart-btn" type="submit">
+                                🛒 افزودن به سبد خرید
+                            </button>
+                        </form>
+
+                    {% else %}
+                        <div class="stock-info">این محصول ناموجود است</div>
+                        <button class="add-cart-btn out-of-stock" disabled>
+                            ناموجود
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+
+        {% empty %}
+            <div class="empty-products">
+                هنوز محصولی در فروشگاه ثبت نشده است.
+                <br><br>
+                محصولات را از پنل مدیریت اضافه کن.
+            </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<nav class="bottom-nav">
+
+    <a href="{% url 'home' %}" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5.5 9.5V21h13V9.5"/>
+                <path d="M9 21v-7h6v7"/>
+            </svg>
+        </span>
+        <span>خانه</span>
+    </a>
+
+    <a href="#categories" class="nav-item active" aria-current="page">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+        </span>
+        <span>دسته‌بندی</span>
+    </a>
+
+    <a href="{% url 'cart' %}" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="19" cy="21" r="1"/>
+                <path d="M2 3h2l2.5 12.5a2 2 0 002 1.5h10a2 2 0 002-1.6L22 7H5"/>
+            </svg>
+        </span>
+        <span>سبد خرید</span>
+    </a>
+
+    <a href="{% url 'favorites' %}" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"/>
+            </svg>
+        </span>
+        <span>علاقه‌مندی</span>
+    </a>
+
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'account' %}" class="nav-item">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0116 0"/>
+                </svg>
+            </span>
+            <span>حساب من</span>
+        </a>
+    {% else %}
+        <details class="nav-account">
+            <summary class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21a8 8 0 0116 0"/>
+                    </svg>
+                </span>
+                <span>حساب من</span>
+            </summary>
+
+            <div class="account-menu">
+                <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">ورود به حساب</a>
+                <a href="{% url 'register' %}?next={{ request.get_full_path|urlencode }}">ثبت‌نام</a>
+            </div>
+        </details>
+    {% endif %}
+
+</nav>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const productCards = document.querySelectorAll(".product-card");
+    const categoryButtons = document.getElementById("categoryButtons");
+    const productCount = document.getElementById("productCount");
+    const ajaxNotice = document.getElementById("ajaxNotice");
+
+    let selectedCategory = "all";
+
+    function showAjaxNotice(message, isError = false) {
+        ajaxNotice.textContent = message;
+        ajaxNotice.classList.toggle("error", isError);
+        ajaxNotice.hidden = false;
+    }
+
+    // FAVORITES WITHOUT PAGE RELOAD
+    document.querySelectorAll(".favorite-form").forEach(form => {
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const button = form.querySelector(".favorite-btn");
+
+            if (button.disabled) return;
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "خطا در ذخیره علاقه‌مندی");
+                }
+
+                button.classList.toggle("saved", data.is_favorite);
+
+                if (data.is_favorite) {
+                    button.textContent = "♥";
+                    button.title = "حذف از علاقه‌مندی‌ها";
+                    button.setAttribute("aria-label", "حذف از علاقه‌مندی‌ها");
+                } else {
+                    button.textContent = "♡";
+                    button.title = "افزودن به علاقه‌مندی‌ها";
+                    button.setAttribute("aria-label", "افزودن به علاقه‌مندی‌ها");
+                }
+
+                showAjaxNotice(data.message);
+
+            } catch (error) {
+                showAjaxNotice(
+                    error.message || "ذخیره علاقه‌مندی انجام نشد.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+
+    // ADD TO CART WITHOUT PAGE RELOAD
+    document.querySelectorAll(".add-cart-form").forEach(form => {
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const button = form.querySelector(".add-cart-btn");
+
+            if (button.disabled) return;
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "افزودن به سبد خرید انجام نشد.");
+                }
+
+                showAjaxNotice(data.message);
+
+            } catch (error) {
+                showAjaxNotice(
+                    error.message || "افزودن به سبد خرید انجام نشد.",
+                    true
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+
+    // CREATE CATEGORY BUTTONS AUTOMATICALLY
+    const categories = [];
+
+    productCards.forEach(card => {
+        const category = card.dataset.category;
+
+        if (category && !categories.includes(category)) {
+            categories.push(category);
+        }
+    });
+
+    categories.forEach(category => {
+        const button = document.createElement("button");
+
+        button.className = "category-btn";
+        button.textContent = category;
+        button.dataset.category = category;
+
+        categoryButtons.appendChild(button);
+    });
+
+    // CATEGORY FILTER
+    categoryButtons.addEventListener("click", function(event) {
+        if (!event.target.classList.contains("category-btn")) return;
+
+        document.querySelectorAll(".category-btn").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        event.target.classList.add("active");
+        selectedCategory = event.target.dataset.category;
+
+        filterProducts();
+    });
+
+    // SEARCH
+    searchInput.addEventListener("input", function() {
+        filterProducts();
+    });
+
+    // FILTER PRODUCTS
+    function filterProducts() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach(card => {
+            const name = card.dataset.name;
+            const category = card.dataset.category;
+
+            const matchesSearch = name.includes(searchText);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        productCount.textContent = visibleCount + " محصول";
+    }
+
+    filterProducts();
+</script>
+
+</body>
+</html>
+

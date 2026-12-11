@@ -1,0 +1,339 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب من | ShopPlus</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #0c1020;
+            color: white;
+            font-family: Tahoma, sans-serif;
+        }
+        header {
+            padding: 20px 6%;
+            background: #151b2d;
+            border-bottom: 1px solid #29314b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { color: #20c9c5; font-size: 25px; font-weight: bold; }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1100px; margin: 35px auto; padding: 0 18px; }
+        .welcome {
+            padding: 27px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #29245c, #164b55);
+            margin-bottom: 25px;
+        }
+        .welcome h2 { margin-top: 0; }
+        .welcome p { color: #d5e0f0; font-size: 13px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat, .panel {
+            background: #151b2d;
+            border: 1px solid #29314b;
+            border-radius: 15px;
+            padding: 22px;
+        }
+        .stat span { color: #aab3c9; font-size: 13px; }
+        .stat strong {
+            display: block;
+            color: #20c9c5;
+            font-size: 22px;
+            margin-top: 12px;
+        }
+        .panel { margin-bottom: 20px; }
+        .panel h3 { margin-top: 0; margin-bottom: 20px; }
+        .info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid #29314b;
+        }
+        .info:last-child { border-bottom: none; }
+        .info-details { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .info-label { color: #aab3c9; font-size: 12px; }
+        .info-value { font-size: 14px; overflow-wrap: anywhere; }
+        .edit-btn {
+            background: #252d48;
+            color: #20c9c5;
+            border: 1px solid #35405e;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .edit-form {
+            display: none;
+            padding: 15px;
+            margin-top: 10px;
+            background: #0c1020;
+            border: 1px solid #343d5a;
+            border-radius: 12px;
+        }
+        .edit-form.active { display: block; }
+        .edit-form label {
+            display: block;
+            margin: 12px 0 8px;
+            color: #aab3c9;
+            font-size: 12px;
+        }
+        .edit-form input {
+            width: 100%;
+            padding: 12px;
+            background: #151b2d;
+            border: 1px solid #343d5a;
+            border-radius: 8px;
+            color: white;
+            font-family: Tahoma, sans-serif;
+            outline: none;
+        }
+        .edit-form input:focus { border-color: #20c9c5; }
+        .form-actions { display: flex; gap: 9px; margin-top: 15px; }
+        .save-btn, .cancel-btn {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Tahoma, sans-serif;
+            font-size: 12px;
+        }
+        .save-btn { background: #6558f5; color: white; }
+        .cancel-btn { background: #303951; color: white; }
+        .message {
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .success { background: #123d36; color: #75e5c4; }
+        .error { background: #512b38; color: #ffb6c4; }
+        .hint { color: #aab3c9; font-size: 11px; line-height: 1.9; margin-top: 9px; }
+        .order { padding: 16px 0; border-bottom: 1px solid #29314b; }
+        .order:last-child { border: none; }
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .tracking { color: #20c9c5; font-weight: bold; }
+        .status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #29245c;
+            color: #c9c4ff;
+            font-size: 11px;
+        }
+        .muted { color: #aab3c9; font-size: 12px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 16px;
+            background: #252d48;
+            border: 1px solid #35405e;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+        .primary { background: #6558f5; border-color: #6558f5; }
+        .address-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #0c1020;
+            border: 1px solid #343d5a;
+            border-radius: 12px;
+        }
+        .address-link strong { display: block; margin-bottom: 7px; }
+        .address-link small { color: #aab3c9; line-height: 1.8; }
+        .address-arrow { color: #20c9c5; font-size: 22px; }
+        .logout {
+            background: #612c3b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .empty { color: #aab3c9; font-size: 13px; padding: 15px 0; }
+        @media(max-width: 550px) {
+            .stats { grid-template-columns: 1fr; }
+            header { padding: 16px; }
+            .container { margin-top: 20px; }
+            .welcome { padding: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="{% url 'store' %}" class="logo">ShopPlus</a>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="logout" type="submit">خروج از حساب</button>
+    </form>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>سلام {{ request.user.first_name }} عزیز 👋</h2>
+        <p>به پنل کاربری ShopPlus خوش آمدی.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span>تعداد سفارش‌های من</span>
+            <strong>{{ orders.count }}</strong>
+        </div>
+        <div class="stat">
+            <span>مجموع خریدهای من</span>
+            <strong>{{ total_spent|intcomma }} تومان</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h3>اطلاعات حساب من</h3>
+
+        {% if success %}
+            <div class="message success">{{ success }}</div>
+        {% endif %}
+        {% if error %}
+            <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        <div class="info">
+            <div class="info-details">
+                <span class="info-label">نام</span>
+                <strong class="info-value">{{ request.user.first_name }}</strong>
+            </div>
+            <button type="button" class="edit-btn"
+                onclick="toggleEdit('first-name-edit')">✎</button>
+        </div>
+        <form method="POST" action="{% url 'account' %}"
+              class="edit-form" id="first-name-edit">
+            {% csrf_token %}
+            <input type="hidden" name="field" value="first_name">
+            <label for="first_name">نام جدید</label>
+            <input type="text" id="first_name" name="first_name"
+                   value="{{ request.user.first_name }}" required>
+            <div class="form-actions">
+                <button class="save-btn" type="submit">ذخیره</button>
+                <button class="cancel-btn" type="button"
+                    onclick="toggleEdit('first-name-edit')">انصراف</button>
+            </div>
+        </form>
+
+        <div class="info">
+            <div class="info-details">
+                <span class="info-label">نام خانوادگی</span>
+                <strong class="info-value">{{ request.user.last_name }}</strong>
+            </div>
+            <button type="button" class="edit-btn"
+                onclick="toggleEdit('last-name-edit')">✎</button>
+        </div>
+        <form method="POST" action="{% url 'account' %}"
+              class="edit-form" id="last-name-edit">
+            {% csrf_token %}
+            <input type="hidden" name="field" value="last_name">
+            <label for="last_name">نام خانوادگی جدید</label>
+            <input type="text" id="last_name" name="last_name"
+                   value="{{ request.user.last_name }}" required>
+            <div class="form-actions">
+                <button class="save-btn" type="submit">ذخیره</button>
+                <button class="cancel-btn" type="button"
+                    onclick="toggleEdit('last-name-edit')">انصراف</button>
+            </div>
+        </form>
+
+        <div class="info">
+            <div class="info-details">
+                <span class="info-label">شماره موبایل</span>
+                <strong class="info-value" dir="ltr">{{ request.user.username }}</strong>
+            </div>
+            <button type="button" class="edit-btn"
+                onclick="toggleEdit('phone-edit')">✎</button>
+        </div>
+        <form method="POST" action="{% url 'account' %}"
+              class="edit-form" id="phone-edit">
+            {% csrf_token %}
+            <input type="hidden" name="field" value="phone">
+            <label for="phone">شماره موبایل جدید</label>
+            <input type="tel" id="phone" name="phone"
+                   value="{{ request.user.username }}" dir="ltr" required>
+            <label for="current_password">رمز عبور فعلی</label>
+            <input type="password" id="current_password"
+                   name="current_password" autocomplete="current-password" required>
+            <p class="hint">برای امنیت حساب، تغییر شماره موبایل فقط با رمز عبور فعلی امکان‌پذیر است.</p>
+            <div class="form-actions">
+                <button class="save-btn" type="submit">تأیید و ذخیره</button>
+                <button class="cancel-btn" type="button"
+                    onclick="toggleEdit('phone-edit')">انصراف</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h3>آدرس‌های من</h3>
+        <a href="{% url 'addresses' %}" class="address-link">
+            <div>
+                <strong>مدیریت آدرس‌های من</strong>
+                <small>افزودن، ویرایش، حذف و انتخاب آدرس پیش‌فرض</small>
+            </div>
+            <span class="address-arrow">←</span>
+        </a>
+    </section>
+
+    <section class="panel">
+        <h3>سفارش‌های من</h3>
+        {% for order in orders %}
+            <div class="order">
+                <div class="order-top">
+                    <span class="tracking">{{ order.tracking_code }}</span>
+                    <strong>{{ order.total_price|intcomma }} تومان</strong>
+                </div>
+                <p class="muted">
+                    تاریخ ثبت: {{ order.created_at|date:"Y/m/d - H:i" }}
+                </p>
+                <span class="status">{{ order.get_status_display }}</span>
+            </div>
+        {% empty %}
+            <div class="empty">هنوز سفارشی ثبت نکرده‌ای.</div>
+        {% endfor %}
+    </section>
+
+    <div class="actions">
+        <a href="{% url 'store' %}" class="btn primary">بازگشت به فروشگاه</a>
+        <a href="{% url 'cart' %}" class="btn">سبد خرید</a>
+        <a href="{% url 'favorites' %}" class="btn">علاقه‌مندی‌ها</a>
+    </div>
+
+</main>
+
+<script>
+    function toggleEdit(id) {
+        document.getElementById(id).classList.toggle('active');
+    }
+</script>
+</body>
+</html>
+

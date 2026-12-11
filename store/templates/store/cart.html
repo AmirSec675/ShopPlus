@@ -1,0 +1,414 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Plus | سبد خرید</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f4f6fa;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .header {
+            background: #24246e;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #22b8bd;
+        }
+
+        .back-btn {
+            background: #22b8bd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+            color: #24246e;
+        }
+
+        .cart-notice {
+            background: #fff0f0;
+            color: #d93030;
+            border: 1px solid #f3b4b4;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-item {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #eee;
+        }
+
+        .product-image {
+            width: 120px;
+            height: 120px;
+            background: #f4f5f8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h3 {
+            color: #24246e;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .product-price {
+            color: #22aeb3;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quantity form {
+            margin: 0;
+        }
+
+        .quantity button {
+            min-width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 7px;
+            background: #24246e;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantity span {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #d93030;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #eee;
+            height: fit-content;
+        }
+
+        .summary h2 {
+            color: #24246e;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: #555;
+        }
+
+        .total-row {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #24246e;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: #22b8bd;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: center;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        .checkout-btn:hover {
+            background: #199da2;
+        }
+
+        .continue-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #24246e;
+        }
+
+        .empty-cart {
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 14px;
+            color: #777;
+        }
+
+        .empty-cart h2 {
+            color: #24246e;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: #22b8bd;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 800px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .product-image {
+                width: 90px;
+                height: 90px;
+            }
+
+            .remove-btn {
+                width: 100%;
+            }
+
+            .header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="{% url 'home' %}" class="logo">
+        SHOP<span>PLUS</span>
+    </a>
+
+    <a href="{% url 'store' %}" class="back-btn">
+        ادامه خرید
+    </a>
+</header>
+
+<div class="container">
+
+    <h1 class="page-title">🛒 سبد خرید شما</h1>
+
+    {% if cart_notice %}
+        <div class="cart-notice">
+            <span>⚠️</span>
+            <span>{{ cart_notice }}</span>
+        </div>
+    {% endif %}
+
+    {% if items %}
+
+    <div class="cart-layout">
+
+        <div class="cart-items">
+
+            {% for item in items %}
+
+            <div class="cart-item">
+
+                <div class="product-image">
+                    {% if item.product.image_url %}
+                        <img src="{{ item.product.image_url }}"
+                             alt="{{ item.product.name }}">
+                    {% else %}
+                        <span style="font-size:50px;">🛍️</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-details">
+
+                    <h3>{{ item.product.name }}</h3>
+
+                    <div class="product-price">
+                        {{ item.product.price|floatformat:0|intcomma }} تومان
+                    </div>
+
+                    <div class="quantity">
+
+                        <form method="POST" action="{% url 'increase_cart' item.product.id %}">
+                            {% csrf_token %}
+                            <button type="submit">+</button>
+                        </form>
+
+                        <span>{{ item.quantity }}</span>
+
+                        <form method="POST" action="{% url 'decrease_cart' item.product.id %}">
+                            {% csrf_token %}
+                            <button type="submit">−</button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <form method="POST" action="{% url 'remove_cart' item.product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="remove-btn">
+                        حذف محصول
+                    </button>
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="summary">
+
+            <h2>خلاصه سفارش</h2>
+
+            <div class="summary-row">
+                <span>تعداد محصولات</span>
+                <span>{{ items|length }}</span>
+            </div>
+
+            <div class="summary-row">
+                <span>هزینه ارسال</span>
+                <span>محاسبه در مرحله بعد</span>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>مجموع قیمت</span>
+                <span>{{ total_price|floatformat:0|intcomma }} تومان</span>
+            </div>
+
+            <a href="{% url 'checkout' %}" class="checkout-btn">
+                ادامه فرایند خرید
+            </a>
+
+            <a href="{% url 'store' %}" class="continue-btn">
+                بازگشت به فروشگاه
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+
+        <h2>سبد خرید شما خالی است!</h2>
+
+        <p>هنوز محصولی به سبد خریدت اضافه نکرده‌ای.</p>
+
+        <a href="{% url 'store' %}">
+            رفتن به فروشگاه
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+

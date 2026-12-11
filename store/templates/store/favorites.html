@@ -1,0 +1,450 @@
+{% load static %}
+{% load humanize %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>علاقه‌مندی‌های من | ShopPlus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0c1020;
+            --surface: #151b2d;
+            --surface-light: #1c2540;
+            --primary: #6558f5;
+            --secondary: #20c9c5;
+            --text: #f5f6ff;
+            --muted: #929bb5;
+            --danger: #ff5268;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--secondary);
+            letter-spacing: 1px;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .header-links a:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 9px;
+        }
+
+        .back-btn {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            height: 210px;
+            background: var(--surface-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            font-size: 55px;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            line-height: 1.8;
+            min-height: 54px;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            color: var(--secondary);
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .stock-warning {
+            color: #ffbd59;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stock-unavailable {
+            color: var(--danger);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .add-cart-btn,
+        .remove-btn {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-cart-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .add-cart-btn:hover {
+            background: #5143e0;
+        }
+
+        .add-cart-btn:disabled {
+            background: #454b60;
+            color: #a4a9b8;
+            cursor: not-allowed;
+        }
+
+        .remove-btn {
+            background: rgba(255,82,104,0.12);
+            color: var(--danger);
+            border: 1px solid rgba(255,82,104,0.25);
+        }
+
+        .remove-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 35px 10px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .header-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 28px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 150px;
+            }
+
+            .product-info {
+                padding: 12px;
+            }
+
+            .product-name {
+                font-size: 13px;
+            }
+
+            .product-price {
+                font-size: 14px;
+            }
+
+            .add-cart-btn,
+            .remove-btn {
+                font-size: 11px;
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="{% url 'store' %}" class="logo">SHOPPLUS</a>
+
+    <nav class="header-links">
+        <a href="{% url 'home' %}">خانه</a>
+        <a href="{% url 'store' %}">فروشگاه</a>
+        <a href="{% url 'cart' %}">سبد خرید</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <h1>❤️ علاقه‌مندی‌های من</h1>
+            <p>محصولاتی که برای خرید بعدی ذخیره کرده‌ای</p>
+        </div>
+
+        <a href="{% url 'store' %}" class="back-btn">
+            ← بازگشت به فروشگاه
+        </a>
+    </div>
+
+    {% if products %}
+
+        <div class="products-grid">
+
+            {% for product in products %}
+
+                <article class="product-card">
+
+                    <div class="product-image">
+                        {% if product.image_url %}
+                            <img src="{{ product.image_url }}"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            <span class="no-image">🛍️</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3 class="product-name">
+                            {{ product.name }}
+                        </h3>
+
+                        <div class="product-price">
+                            {{ product.price|floatformat:0|intcomma }} تومان
+                        </div>
+
+                        {% if product.is_available and product.stock > 0 %}
+
+                            {% if product.stock < 5 %}
+                                <div class="stock-warning">
+                                    فقط {{ product.stock|intcomma }} عدد باقی مانده!
+                                </div>
+                            {% endif %}
+
+                        {% else %}
+
+                            <div class="stock-unavailable">
+                                این محصول ناموجود است
+                            </div>
+
+                        {% endif %}
+
+                        <div class="actions">
+
+                            {% if product.is_available and product.stock > 0 %}
+
+                                <form method="POST"
+                                      action="{% url 'add_to_cart' product.id %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="add-cart-btn">
+                                        🛒 افزودن به سبد خرید
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <button class="add-cart-btn" disabled>
+                                    ناموجود
+                                </button>
+
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'remove_favorite' product.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="remove-btn">
+                                    ♥ حذف از علاقه‌مندی‌ها
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">💔</div>
+
+            <h2>هنوز محصولی ذخیره نکرده‌ای!</h2>
+
+            <p>
+                محصولات مورد علاقه‌ات را در فروشگاه با زدن قلب ذخیره کن.
+            </p>
+
+            <a href="{% url 'store' %}" class="shop-btn">
+                مشاهده محصولات
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    SHOPPLUS © تمامی حقوق محفوظ است
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام | ShopPlus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0c1020;
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 32px 25px;
+            background: #151b2d;
+            border: 1px solid #252e45;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .3);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #20c9c5, #7665ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 20px;
+            margin: 15px 0 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd2e2;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #303a54;
+            border-radius: 10px;
+            background: #0c1020;
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #20c9c5;
+            box-shadow: 0 0 0 3px rgba(32, 201, 197, .1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #20c9c5, #6558f5);
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: rgba(255, 75, 75, .12);
+            border: 1px solid rgba(255, 75, 75, .3);
+            color: #ff8585;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .links {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 2.5;
+            color: #aab3c8;
+        }
+
+        a {
+            color: #20c9c5;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 8px;
+            color: #aab3c8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">ShopPlus</div>
+
+    <h2>ساخت حساب کاربری</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+        <div class="form-group">
+            <label for="first_name">نام</label>
+            <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                value="{{ request.POST.first_name|default:'' }}"
+                placeholder="نام خود را وارد کنید"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="last_name">نام خانوادگی</label>
+            <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                value="{{ request.POST.last_name|default:'' }}"
+                placeholder="نام خانوادگی خود را وارد کنید"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">شماره موبایل</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ request.POST.phone|default:'' }}"
+                placeholder="مثلاً 09123456789"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">رمز عبور</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="رمز عبور را وارد کنید"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">تکرار رمز عبور</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="رمز عبور را دوباره وارد کنید"
+                required
+            >
+        </div>
+
+        <button type="submit">ثبت‌نام و ادامه</button>
+    </form>
+
+    <div class="links">
+        قبلاً حساب ساخته‌ای؟
+        <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+            وارد شو
+        </a>
+
+        <a class="back-link" href="{% url 'home' %}">
+            بازگشت به صفحه اصلی
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

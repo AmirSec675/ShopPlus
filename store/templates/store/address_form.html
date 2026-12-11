@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title|default:"ثبت آدرس" }} | ShopPlus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            background: #0c1020;
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 28px;
+            background: #151b2d;
+            border: 1px solid #29334c;
+            border-radius: 18px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+            font-size: 23px;
+        }
+
+        .header p {
+            color: #aab3c8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd2e2;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #303a54;
+            border-radius: 9px;
+            outline: none;
+            background: #0c1020;
+            color: #fff;
+            font-family: Tahoma, sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #20c9c5;
+        }
+
+        .default-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 22px;
+            color: #cbd2e2;
+            font-size: 13px;
+        }
+
+        .default-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #20c9c5;
+        }
+
+        .error {
+            margin-bottom: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 75, 75, .3);
+            border-radius: 9px;
+            background: rgba(255, 75, 75, .12);
+            color: #ff8585;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        button, .cancel {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            text-align: center;
+            text-decoration: none;
+            font-family: Tahoma, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button {
+            background: linear-gradient(90deg, #20c9c5, #6558f5);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .cancel {
+            background: #29334c;
+            color: #d5dbea;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>{{ page_title|default:"ثبت آدرس جدید" }}</h1>
+        <p>اطلاعات آدرس خود را با دقت وارد کنید.</p>
+    </div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="title">عنوان آدرس</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ address.title|default:'' }}"
+                    placeholder="مثلاً خانه یا محل کار"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="province">استان</label>
+                <input
+                    type="text"
+                    id="province"
+                    name="province"
+                    value="{{ address.province|default:'' }}"
+                    placeholder="نام استان"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="city">شهر</label>
+                <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    value="{{ address.city|default:'' }}"
+                    placeholder="نام شهر"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="district">منطقه یا محله</label>
+                <input
+                    type="text"
+                    id="district"
+                    name="district"
+                    value="{{ address.district|default:'' }}"
+                    placeholder="نام منطقه یا محله"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="street_address">آدرس کامل</label>
+                <input
+                    type="text"
+                    id="street_address"
+                    name="street_address"
+                    value="{{ address.street_address|default:'' }}"
+                    placeholder="خیابان، کوچه و پلاک"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="plaque">پلاک</label>
+                <input
+                    type="text"
+                    id="plaque"
+                    name="plaque"
+                    value="{{ address.plaque|default:'' }}"
+                    placeholder="شماره پلاک"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="unit">واحد</label>
+                <input
+                    type="text"
+                    id="unit"
+                    name="unit"
+                    value="{{ address.unit|default:'' }}"
+                    placeholder="شماره واحد"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="postal_code">کد پستی</label>
+                <input
+                    type="text"
+                    id="postal_code"
+                    name="postal_code"
+                    value="{{ address.postal_code|default:'' }}"
+                    placeholder="کد پستی ۱۰ رقمی"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <label class="default-option">
+            <input
+                type="checkbox"
+                name="is_default"
+                {% if address.is_default %}checked{% endif %}
+            >
+            این آدرس، آدرس پیش‌فرض من باشد
+        </label>
+
+        <div class="buttons">
+            <button type="submit">ذخیره آدرس</button>
+
+            <a
+                class="cancel"
+                href="{% if next == 'checkout' %}{% url 'checkout' %}{% else %}{% url 'addresses' %}{% endif %}"
+            >
+                انصراف
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPlus | تسویه حساب</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Tahoma, Arial, sans-serif; background: #f4f6fa; color: #222; }
+        header {
+            background: #24246e;
+            color: white;
+            padding: 22px 6%;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        header span { color: #22b8bd; }
+        a { text-decoration: none; }
+        .container { width: 90%; max-width: 1000px; margin: 40px auto; }
+        h1 { color: #24246e; margin-bottom: 25px; }
+        .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
+        .form-box, .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #eee;
+        }
+        .form-box h2, .summary h2 { color: #24246e; margin-bottom: 22px; }
+        label { display: block; margin: 18px 0 9px; font-weight: bold; color: #444; }
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: Tahoma;
+            font-size: 14px;
+        }
+        textarea { min-height: 100px; resize: vertical; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #22b8bd;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-family: Tahoma;
+            cursor: pointer;
+        }
+        .submit-btn:hover { background: #199da2; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: #555;
+            font-size: 13px;
+        }
+        .total {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: #24246e;
+            font-weight: bold;
+            font-size: 17px;
+        }
+        .error {
+            background: #ffe4e4;
+            color: #b00020;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .back { display: inline-block; margin-top: 20px; color: #24246e; }
+        .account-info {
+            background: #f3f5ff;
+            border: 1px solid #e1e4ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            line-height: 2;
+            font-size: 13px;
+        }
+        .account-info strong { color: #24246e; }
+        .address-card {
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 11px;
+            padding: 15px;
+            margin: 12px 0;
+            cursor: pointer;
+            line-height: 1.9;
+        }
+        .address-card:has(input:checked) {
+            border: 2px solid #22b8bd;
+            background: #f0ffff;
+        }
+        .address-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #24246e;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+        .address-card input {
+            width: auto;
+            margin-left: 5px;
+        }
+        .address-detail { color: #555; font-size: 13px; }
+        .default-label {
+            display: inline-block;
+            color: #087e83;
+            background: #dffafa;
+            border-radius: 20px;
+            padding: 3px 8px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+        .manage-address {
+            display: inline-block;
+            margin-top: 12px;
+            color: #24246e;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .empty-address {
+            background: #fff8e6;
+            border: 1px solid #f1dfaa;
+            border-radius: 10px;
+            padding: 15px;
+            line-height: 2;
+            font-size: 13px;
+        }
+        .empty-address a { color: #24246e; font-weight: bold; }
+        @media(max-width: 750px) {
+            .layout { grid-template-columns: 1fr; }
+            .container { margin: 25px auto; }
+        }
+    </style>
+</head>
+<body>
+
+<header>SHOP<span>PLUS</span></header>
+
+<div class="container">
+    <h1>تکمیل اطلاعات سفارش</h1>
+
+    <div class="layout">
+        <div class="form-box">
+            <h2>اطلاعات تحویل سفارش</h2>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if request.user.is_authenticated %}
+
+                    <div class="account-info">
+                        <strong>مشخصات گیرنده</strong><br>
+                        نام و نام خانوادگی:
+                        {{ request.user.first_name }} {{ request.user.last_name }}<br>
+                        شماره موبایل:
+                        <span dir="ltr">{{ request.user.username }}</span>
+                        <br>
+                        <a class="manage-address" href="{% url 'account' %}">
+                            ویرایش اطلاعات حساب
+                        </a>
+                    </div>
+
+                    <label>انتخاب آدرس تحویل *</label>
+
+                    {% for address in addresses %}
+                        <label class="address-card">
+                            <div class="address-heading">
+                                <input
+                                    type="radio"
+                                    name="address_id"
+                                    value="{{ address.id }}"
+                                    {% if address.is_default or default_address.id == address.id %}checked{% endif %}
+                                    required
+                                >
+                                {{ address.title }}
+                                {% if address.is_default %}
+                                    <span class="default-label">پیش‌فرض</span>
+                                {% endif %}
+                            </div>
+                            <div class="address-detail">
+                                {{ address.province }}، {{ address.city }}
+                                {% if address.district %}، {{ address.district }}{% endif %}
+                                <br>
+                                {{ address.street_address }}
+                                {% if address.plaque %}، پلاک {{ address.plaque }}{% endif %}
+                                {% if address.unit %}، واحد {{ address.unit }}{% endif %}
+                                <br>
+                                کد پستی: {{ address.postal_code }}
+                            </div>
+                        </label>
+                    {% empty %}
+                        <div class="empty-address">
+                            هنوز آدرسی ثبت نکرده‌ای.
+                            برای ادامه خرید ابتدا یک آدرس اضافه کن.
+                            <br>
+                            <a href="{% url 'add_address' %}?next=checkout">
+                                افزودن آدرس جدید
+                            </a>
+                        </div>
+                    {% endfor %}
+
+                    <a class="manage-address" href="{% url 'addresses' %}">
+                        مدیریت آدرس‌ها و افزودن آدرس جدید
+                    </a>
+
+                {% else %}
+
+                    <label>نام و نام خانوادگی *</label>
+                    <input
+                        type="text"
+                        name="customer_name"
+                        required
+                        value="{{ request.POST.customer_name|default:'' }}"
+                        placeholder="نام کامل خود را وارد کنید"
+                    >
+
+                    <label>شماره تماس *</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        required
+                        value="{{ request.POST.phone|default:'' }}"
+                        placeholder="شماره تماس"
+                    >
+
+                    <label>آدرس کامل *</label>
+                    <textarea
+                        name="address"
+                        required
+                        placeholder="استان، شهر، خیابان، کوچه و پلاک"
+                    >{{ request.POST.address|default:'' }}</textarea>
+
+                    <label>کد پستی</label>
+                    <input
+                        type="text"
+                        name="postal_code"
+                        value="{{ request.POST.postal_code|default:'' }}"
+                        placeholder="کد پستی"
+                    >
+
+                {% endif %}
+
+                <label>توضیحات سفارش</label>
+                <textarea
+                    name="notes"
+                    placeholder="توضیحات اضافی (اختیاری)"
+                >{{ request.POST.notes|default:'' }}</textarea>
+
+                <button type="submit" class="submit-btn">
+                    ثبت نهایی سفارش
+                </button>
+            </form>
+
+            <a href="{% url 'cart' %}" class="back">بازگشت به سبد خرید</a>
+        </div>
+
+        <div class="summary">
+            <h2>خلاصه سفارش</h2>
+            {% for item in items %}
+                <div class="summary-row">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>{{ item.subtotal|intcomma }} تومان</span>
+                </div>
+            {% endfor %}
+            <div class="summary-row total">
+                <span>مبلغ کل</span>
+                <span>{{ total_price|intcomma }} تومان</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آدرس‌های من | ShopPlus</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #0c1020;
+            color: white;
+            font-family: Tahoma, sans-serif;
+        }
+
+        header {
+            padding: 20px 6%;
+            background: #151b2d;
+            border-bottom: 1px solid #29314b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #20c9c5;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        h1 { font-size: 22px; margin: 0; }
+
+        .panel {
+            background: #151b2d;
+            border: 1px solid #29314b;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .address-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 13px;
+        }
+
+        .address-title h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .default {
+            color: #75e5c4;
+            background: #123d36;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 11px;
+        }
+
+        .address-text {
+            color: #c2cbe0;
+            font-size: 13px;
+            line-height: 2.2;
+            overflow-wrap: anywhere;
+        }
+
+        .postal {
+            color: #20c9c5;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 0;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-family: Tahoma;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .add { background: #6558f5; color: white; }
+        .edit { background: #25334b; color: #20c9c5; }
+        .make-default { background: #174b55; color: white; }
+        .delete { background: #612c3b; color: white; }
+
+        .empty {
+            text-align: center;
+            color: #aab3c9;
+            padding: 35px 15px;
+            line-height: 2.2;
+        }
+
+        .bottom-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .bottom-actions a {
+            flex: 1;
+            min-width: 190px;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            font-family: Tahoma;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .continue-shopping {
+            background: #20c9c5;
+            color: #0c1020;
+            font-weight: bold;
+        }
+
+        .continue-shopping:hover {
+            background: #16aaa7;
+        }
+
+        .back-account {
+            background: #25334b;
+            color: white;
+            border: 1px solid #394765;
+        }
+
+        .back-account:hover {
+            background: #303e59;
+        }
+
+        @media(max-width: 550px) {
+            header { padding: 16px; }
+            .container { margin-top: 22px; }
+
+            .bottom-actions {
+                flex-direction: column;
+            }
+
+            .bottom-actions a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'store' %}" class="logo">ShopPlus</a>
+</header>
+
+<main class="container">
+
+    <div class="top">
+        <h1>آدرس‌های من</h1>
+
+        <a href="{% url 'add_address' %}" class="btn add">
+            + افزودن آدرس جدید
+        </a>
+    </div>
+
+    {% for address in addresses %}
+        <section class="panel">
+
+            <div class="address-title">
+                <h3>{{ address.title }}</h3>
+
+                {% if address.is_default %}
+                    <span class="default">آدرس پیش‌فرض</span>
+                {% endif %}
+            </div>
+
+            <div class="address-text">
+                {{ address.province }}، {{ address.city }}
+                {% if address.district %}، {{ address.district }}{% endif %}
+                <br>
+                {{ address.street_address }}
+                {% if address.plaque %}، پلاک {{ address.plaque }}{% endif %}
+                {% if address.unit %}، واحد {{ address.unit }}{% endif %}
+            </div>
+
+            <div class="postal">
+                کد پستی: {{ address.postal_code }}
+            </div>
+
+            <div class="buttons">
+
+                <a href="{% url 'edit_address' address.id %}" class="btn edit">
+                    ویرایش
+                </a>
+
+                {% if not address.is_default %}
+                    <form method="POST" action="{% url 'set_default_address' address.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn make-default">
+                            انتخاب به‌عنوان پیش‌فرض
+                        </button>
+                    </form>
+                {% endif %}
+
+                <form method="POST"
+                      action="{% url 'delete_address' address.id %}"
+                      onsubmit="return confirm('از حذف این آدرس مطمئن هستی؟');">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn delete">
+                        حذف آدرس
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+    {% empty %}
+
+        <section class="panel empty">
+            هنوز آدرسی ثبت نکرده‌ای.
+            <br>
+            برای ثبت اولین آدرس روی دکمه افزودن آدرس جدید بزن.
+        </section>
+
+    {% endfor %}
+
+    <div class="bottom-actions">
+
+        <a href="{% url 'checkout' %}" class="continue-shopping">
+            ادامه خرید ←
+        </a>
+
+        <a href="{% url 'account' %}" class="back-account">
+            بازگشت به حساب کاربری
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
+

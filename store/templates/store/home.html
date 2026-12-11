@@ -1,0 +1,704 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopPlus | خانه</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0c1020;
+            --surface: #151b2d;
+            --surface2: #1d263b;
+            --primary: #6558f5;
+            --secondary: #20c9c5;
+            --text: #f4f6ff;
+            --muted: #9ba6bd;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 6%;
+        }
+
+        .logo { font-size: 27px; font-weight: bold; }
+        .logo span { color: var(--secondary); }
+
+        .header-links {
+            display: flex;
+            gap: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .header-links a:hover { color: var(--secondary); }
+
+        .search-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 5px auto 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            color: white;
+            border: none;
+            outline: none;
+            padding: 17px;
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        .search-box input::placeholder { color: var(--muted); }
+
+        .search-box button {
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 17px 22px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .hero {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            min-height: 340px;
+            border-radius: 25px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 75% 20%, #554bc2, transparent 40%),
+                linear-gradient(120deg, #171d36, #252b55);
+        }
+
+        .hero-content { max-width: 650px; }
+
+        .hero-label {
+            color: var(--secondary);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #c1c8da;
+            line-height: 2;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .primary-btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: #06171a;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 14px 25px;
+            border-radius: 10px;
+        }
+
+        .hero-icon { font-size: 150px; opacity: 0.2; }
+
+        .features {
+            width: 90%;
+            max-width: 1200px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .feature-icon { font-size: 30px; margin-bottom: 12px; }
+        .feature h3 { font-size: 14px; margin-bottom: 10px; }
+
+        .feature p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-title h2 { font-size: 22px; }
+        .section-title a { color: var(--secondary); font-size: 13px; }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px 10px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .category-icon { font-size: 35px; margin-bottom: 15px; }
+        .category-card h3 { font-size: 13px; line-height: 1.8; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            height: 210px;
+            background: var(--surface2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .no-image { font-size: 60px; opacity: 0.4; }
+        .product-info { padding: 16px; }
+
+        .product-category {
+            color: var(--secondary);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            line-height: 1.9;
+            min-height: 55px;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-btn {
+            display: block;
+            text-align: center;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .empty-products {
+            grid-column: 1 / -1;
+            padding: 40px;
+            text-align: center;
+            background: var(--surface);
+            border-radius: 15px;
+            color: var(--muted);
+        }
+
+        .store-banner {
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 35px;
+            background: linear-gradient(110deg, #292457, #171d36);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .store-banner h2 { margin-bottom: 15px; }
+
+        .store-banner p {
+            color: var(--muted);
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 6%;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: rgba(17, 22, 36, 0.97);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 5px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            min-width: 60px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            background: none;
+            border: none;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .nav-item.active { color: var(--secondary); }
+
+        .nav-icon {
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-icon svg {
+            width: 23px;
+            height: 23px;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-account { position: relative; }
+
+        .nav-account summary {
+            list-style: none;
+        }
+
+        .nav-account summary::-webkit-details-marker { display: none; }
+
+        .account-menu {
+            position: absolute;
+            bottom: calc(100% + 13px);
+            right: 50%;
+            transform: translateX(50%);
+            width: 175px;
+            padding: 9px;
+            border-radius: 13px;
+            background: #1d263b;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .account-menu a {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .account-menu a:hover {
+            background: var(--primary);
+        }
+
+        @media(max-width: 1000px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .categories { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media(max-width: 700px) {
+            .header { padding: 18px 5%; }
+            .header-links { display: none; }
+            .logo { font-size: 23px; }
+
+            .hero { min-height: 270px; padding: 25px; }
+            .hero h1 { font-size: 27px; }
+            .hero-icon { font-size: 85px; }
+            .hero p { font-size: 13px; }
+
+            .features { grid-template-columns: repeat(2, 1fr); }
+
+            .categories {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .category-card { padding: 18px 8px; }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .product-image { height: 160px; }
+            .product-info { padding: 12px; }
+            .product-name { font-size: 13px; }
+            .product-price { font-size: 14px; }
+            .store-banner { padding: 25px; }
+            .store-banner h2 { font-size: 19px; }
+        }
+
+        @media(max-width: 400px) {
+            .hero-icon { display: none; }
+            .categories { grid-template-columns: repeat(2, 1fr); }
+            .nav-item { min-width: 53px; font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="{% url 'home' %}" class="logo">
+        SHOP<span>PLUS</span>
+    </a>
+
+    <div class="header-links">
+        <a href="{% url 'home' %}">خانه</a>
+        <a href="{% url 'store' %}">فروشگاه</a>
+        <a href="{% url 'store' %}#categories">دسته‌بندی‌ها</a>
+        <a href="{% url 'cart' %}">سبد خرید</a>
+    </div>
+</header>
+
+<div class="search-container">
+    <form class="search-box" action="{% url 'store' %}" method="GET">
+        <input type="text" name="q" placeholder="دنبال چه محصولی می‌گردی؟">
+        <button type="submit">جستجو</button>
+    </form>
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-label">به فروشگاه SHOPPLUS خوش آمدید</div>
+
+        <h1>
+            خریدی هوشمند،
+            <br>
+            انتخابی بی‌نهایت
+        </h1>
+
+        <p>
+            از محصولات دیجیتال تا لوازم خانه،
+            <br>
+            هر چیزی که نیاز داری در یک جا پیدا کن.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'store' %}" class="primary-btn">شروع خرید</a>
+            <a href="{% url 'store' %}#categories" class="secondary-btn">دسته‌بندی محصولات</a>
+        </div>
+    </div>
+
+    <div class="hero-icon">🛍️</div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>ارسال آسان</h3>
+        <p>سفارش خودت را راحت ثبت کن</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>خرید امن</h3>
+        <p>تجربه خریدی مطمئن</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💎</div>
+        <h3>محصولات متنوع</h3>
+        <p>انتخاب از میان محصولات مختلف</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>خرید سریع</h3>
+        <p>سریع‌تر به محصول مورد نظرت برس</p>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-title">
+        <h2>دسته‌بندی‌های محبوب</h2>
+        <a href="{% url 'store' %}#categories">مشاهده همه ←</a>
+    </div>
+
+    <div class="categories">
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">📱</div>
+            <h3>موبایل و دیجیتال</h3>
+        </a>
+
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">💻</div>
+            <h3>کامپیوتر</h3>
+        </a>
+
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">👕</div>
+            <h3>مد و پوشاک</h3>
+        </a>
+
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">🏠</div>
+            <h3>خانه و آشپزخانه</h3>
+        </a>
+
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">🎮</div>
+            <h3>بازی و سرگرمی</h3>
+        </a>
+
+        <a href="{% url 'store' %}#categories" class="category-card">
+            <div class="category-icon">🏋️</div>
+            <h3>ورزش</h3>
+        </a>
+    </div>
+</section>
+
+<section class="section" id="new-products">
+    <div class="section-title">
+        <h2>محصولات جدید</h2>
+        <a href="{% url 'store' %}">همه محصولات ←</a>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="no-image">🛍️</div>
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">
+                        {{ product.category.name|default:"محصول" }}
+                    </div>
+
+                    <div class="product-name">{{ product.name }}</div>
+
+                    <div class="product-price">
+                        {{ product.price|floatformat:0 }} تومان
+                    </div>
+
+                    <a href="{% url 'store' %}" class="product-btn">مشاهده محصول</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-products">
+                هنوز محصولی ثبت نشده است.
+                <br><br>
+                محصولات را از پنل مدیریت اضافه کن.
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="store-banner">
+    <div>
+        <h2>دنبال محصول خاصی هستی؟</h2>
+        <p>
+            وارد فروشگاه شو و از بین محصولات متنوع،
+            <br>
+            محصول مورد علاقه‌ات را پیدا کن.
+        </p>
+        <a href="{% url 'store' %}" class="primary-btn">ورود به فروشگاه</a>
+    </div>
+
+    <div class="hero-icon">🛒</div>
+</section>
+
+<footer class="footer">
+    <div class="logo">
+        SHOP<span style="color:var(--secondary)">PLUS</span>
+    </div>
+    <p>تجربه‌ای متفاوت از خرید آنلاین</p>
+    <p>© ShopPlus - تمامی حقوق محفوظ است</p>
+</footer>
+
+<nav class="bottom-nav">
+
+    <a href="{% url 'home' %}" class="nav-item active" aria-current="page">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5.5 9.5V21h13V9.5"/>
+                <path d="M9 21v-7h6v7"/>
+            </svg>
+        </span>
+        <span>خانه</span>
+    </a>
+
+    <a href="{% url 'store' %}#categories" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+        </span>
+        <span>دسته‌بندی</span>
+    </a>
+
+    <a href="{% url 'cart' %}" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="19" cy="21" r="1"/>
+                <path d="M2 3h2l2.5 12.5a2 2 0 002 1.5h10a2 2 0 002-1.6L22 7H5"/>
+            </svg>
+        </span>
+        <span>سبد خرید</span>
+    </a>
+
+    <a href="{% url 'favorites' %}" class="nav-item">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"/>
+            </svg>
+        </span>
+        <span>علاقه‌مندی</span>
+    </a>
+
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'account' %}" class="nav-item">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0116 0"/>
+                </svg>
+            </span>
+            <span>حساب من</span>
+        </a>
+    {% else %}
+        <details class="nav-account">
+            <summary class="nav-item">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21a8 8 0 0116 0"/>
+                    </svg>
+                </span>
+                <span>حساب من</span>
+            </summary>
+
+            <div class="account-menu">
+                <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">ورود به حساب</a>
+                <a href="{% url 'register' %}?next={{ request.get_full_path|urlencode }}">ثبت‌نام</a>
+            </div>
+        </details>
+    {% endif %}
+
+</nav>
+
+</body>
+</html>
