@@ -94,16 +94,13 @@ AmirSec6725
 
 GitHub: https://github.com/AmirSec6725
 
-📸 Project Screenshots
+## Project Screenshots
 
-Home Page
+### Home Page
+<img src="./screenshots/home.png" width="700">
 
-"ShopPlus Home" (screenshots/home.png)
+### Store Page
+<img src="./screenshots/store.png" width="700">
 
-Store Page
-
-"ShopPlus Store" (screenshots/store.png)
-
-Shopping Cart
-
-"ShopPlus Cart" (screenshots/cart.png)
+### Shopping Cart
+<img src="./screenshots/cart.png" width="700">
