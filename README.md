@@ -93,3 +93,17 @@ Author
 AmirSec6725
 
 GitHub: https://github.com/AmirSec6725
+
+📸 Project Screenshots
+
+Home Page
+
+"ShopPlus Home" (screenshots/home.png)
+
+Store Page
+
+"ShopPlus Store" (screenshots/store.png)
+
+Shopping Cart
+
+"ShopPlus Cart" (screenshots/cart.png)
